@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link href="./output.css" rel="stylesheet">
+</head>
+<body>
+    <div class="flex justify-center items-center h-screen bg-stone-400">
+        <div class="grid grid-cols-4 gap-x-4 gap-y-3 pt-6 bg-zinc-800 px-6 py-8 rounded-lg">
+                <input type="text" id="num" placeholder="" class="col-span-4 num text-right hover:bg-white mt-5">
+                <!--first row-->
+                <button onclick="inputNumber('7')" class="num">7</button>
+                <button onclick="inputNumber('8')" class="num">8</button>
+                <button onclick="inputNumber('9')" class="num">9</button>
+                <button onclick="deleteLastCharacter()" class="num !bg-gray-500 hover:!bg-gray-400 text-white">Del</button>
+                <!--second row-->
+                <button onclick="inputNumber('4')" class="num">4</button>
+                <button onclick="inputNumber('5')" class="num">5</button>
+                <button onclick="inputNumber('6')" class="num">6</button>
+                <button onclick="operation('+')" class="op">+</button>
+                <!--third row-->
+                <button onclick="inputNumber('1')" class="num">1</button>
+                <button onclick="inputNumber('2')" class="num">2</button>
+                <button onclick="inputNumber('3')" class="num">3</button>
+                <button onclick="operation('-')" class="op">-</button>
+                <!--fourth row-->
+                <button onclick="inputNumber('.')" class="num">.</button>
+                <button onclick="inputNumber('0')" class="num">0</button>
+                <button onclick="operation('/')" class="op">/</button>
+                <button onclick="operation('*')" class="op">*</button>
+                <!--last row-->
+                <button onclick="reset()" class="col-span-2 op !bg-gray-500 hover:!bg-gray-400">RESET</button>
+                <button onclick="calculate()" class="col-span-2 op">=</button>
+        </div>
+    </div>
+</body>
+<script>
+    let expression = "";
+    let currentnumber="";
+    var result;
+    function inputNumber(num){
+        if(num==='.' && currentnumber.includes('.')) return;
+        currentnumber += num;
+        document.getElementById('num').value=currentnumber;
+    }
+    function operation (op){
+        if(currentnumber != ""){
+            expression=expression+currentnumber+op;
+            currentnumber="";
+            document.getElementById('num').value="";
+        }
+    }
+    function deleteLastCharacter(){
+        currentnumber=currentnumber.substring(0,currentnumber.length-1);
+        document.getElementById('num').value=currentnumber;
+   }
+    function calculate(){
+        if (currentnumber !== "") {
+            expression += currentnumber;
+        }
+        if (/[+\-*/]$/.test(expression)) {
+            expression = expression.slice(0, -1);
+        }
+
+        try {
+            result = eval(expression);
+            if(result=== Infinity || result=== -Infinity) result="Error";
+        } catch {
+            result = "Error";
+        }
+        currentnumber="";
+        expression="";
+        currentnumber=result.toString();
+        document.getElementById("num").value=result;
+    }
+    
+    function reset(){
+        currentnumber="";
+        expression="";
+        document.getElementById('num').value="";
+    }
+</script>
+</html>
